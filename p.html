@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Countdown Birthday 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins', sans-serif;
+background:linear-gradient(135deg,#ff9ecb,#ffc1e3,#ff8ac6);
+color:white;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+text-align:center;
+padding:20px;
+overflow:hidden;
+}
+
+/* TITLE */
+h1{
+font-family:'Great Vibes', cursive;
+font-size:48px;
+margin-bottom:10px;
+}
+
+.subtitle{
+font-size:16px;
+opacity:0.9;
+margin-bottom:30px;
+}
+
+/* COUNTDOWN */
+.countdown{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:15px;
+width:100%;
+max-width:400px;
+}
+
+.time-box{
+background:white;
+color:#ff4fa0;
+padding:20px 10px;
+border-radius:18px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+animation:floatBox 3s ease-in-out infinite;
+}
+
+.time-box h2{
+font-size:28px;
+}
+
+.time-box p{
+font-size:12px;
+margin-top:5px;
+}
+
+@keyframes floatBox{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-8px);}
+}
+
+/* RESPONSIVE MOBILE */
+@media (max-width:480px){
+
+h1{
+font-size:36px;
+}
+
+.countdown{
+grid-template-columns:repeat(2,1fr);
+gap:12px;
+}
+
+.time-box{
+padding:18px 8px;
+}
+
+.time-box h2{
+font-size:24px;
+}
+
+}
+
+/* FLOATING HEARTS */
+.heart{
+position:absolute;
+width:12px;
+height:12px;
+background:pink;
+transform:rotate(45deg);
+animation:float 6s linear infinite;
+}
+
+.heart::before,
+.heart::after{
+content:'';
+position:absolute;
+width:12px;
+height:12px;
+background:pink;
+border-radius:50%;
+}
+
+.heart::before{top:-6px;left:0;}
+.heart::after{left:-6px;top:0;}
+
+@keyframes float{
+0%{bottom:-10%;opacity:1;}
+100%{bottom:110%;opacity:0;transform:translateX(80px);}
+}
+
+</style>
+</head>
+<body>
+
+<h1>Countdown To Her Birthday 💖</h1>
+<p class="subtitle">Menuju 15 Februari ✨</p>
+
+<div class="countdown">
+<div class="time-box">
+<h2 id="days">0</h2>
+<p>Hari</p>
+</div>
+
+<div class="time-box">
+<h2 id="hours">0</h2>
+<p>Jam</p>
+</div>
+
+<div class="time-box">
+<h2 id="minutes">0</h2>
+<p>Menit</p>
+</div>
+
+<div class="time-box">
+<h2 id="seconds">0</h2>
+<p>Detik</p>
+</div>
+</div>
+
+<script>
+// Ganti tahun jika perlu
+const targetDate = new Date("February 15, 2026 00:00:00").getTime();
+
+const countdown = setInterval(function() {
+
+const now = new Date().getTime();
+const distance = targetDate - now;
+
+const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+document.getElementById("days").innerHTML = days;
+document.getElementById("hours").innerHTML = hours;
+document.getElementById("minutes").innerHTML = minutes;
+document.getElementById("seconds").innerHTML = seconds;
+
+if (distance < 0) {
+clearInterval(countdown);
+document.body.innerHTML = "<h1>Happy Birthday My Love 💖🎉</h1>";
+}
+
+}, 1000);
+
+// Floating hearts
+function createHeart(){
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(Math.random()*3+3)+"s";
+document.body.appendChild(heart);
+setTimeout(()=>{heart.remove();},6000);
+}
+
+setInterval(createHeart,600);
+
+</script>
+
+</body>
+</html>

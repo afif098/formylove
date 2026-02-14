@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Beautiful Girl 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Poppins', sans-serif;
+background:linear-gradient(-45deg,#ff9ecb,#ffc1e3,#ff8ac6,#ff5fa2);
+background-size:400% 400%;
+animation:bgMove 10s ease infinite;
+color:white;
+text-align:center;
+overflow-x:hidden;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* HERO */
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+
+.hero h1{
+font-family:'Great Vibes', cursive;
+font-size:55px;
+text-shadow:0 0 20px rgba(255,255,255,0.8);
+}
+
+.btn{
+padding:14px 30px;
+border:none;
+border-radius:30px;
+background:rgba(255,255,255,0.9);
+color:#ff4fa0;
+font-weight:600;
+cursor:pointer;
+transition:0.4s;
+margin-top:25px;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+.btn:hover{
+transform:translateY(-5px) scale(1.05);
+box-shadow:0 15px 40px rgba(0,0,0,0.4);
+}
+
+/* SECTION */
+.section{
+min-height:100vh;
+display:none;
+padding:80px 20px;
+animation:fadeIn 1.2s ease forwards;
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(30px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+/* GIFT AREA */
+.gifts{
+display:flex;
+justify-content:center;
+gap:40px;
+flex-wrap:wrap;
+margin-top:40px;
+}
+
+.card{
+background:rgba(255,255,255,0.2);
+backdrop-filter:blur(15px);
+border-radius:20px;
+width:260px;
+overflow:hidden;
+cursor:pointer;
+transition:0.4s;
+box-shadow:0 15px 35px rgba(0,0,0,0.3);
+transform-style:preserve-3d;
+position:relative;
+}
+
+.card img{
+width:100%;
+height:300px;
+object-fit:cover;
+transition:0.4s;
+}
+
+.card h3{
+padding:15px;
+color:white;
+}
+
+.card:hover{
+transform:rotateY(10deg) rotateX(5deg) scale(1.05);
+box-shadow:0 25px 50px rgba(0,0,0,0.4);
+}
+
+.card::after{
+content:"✨ Click Me ✨";
+position:absolute;
+bottom:15px;
+left:50%;
+transform:translateX(-50%);
+background:rgba(255,255,255,0.8);
+color:#ff4fa0;
+padding:5px 15px;
+border-radius:20px;
+font-size:12px;
+opacity:0;
+transition:0.4s;
+}
+
+.card:hover::after{
+opacity:1;
+}
+
+/* LOVE LETTER */
+.letter{
+max-width:700px;
+margin:auto;
+background:rgba(255,255,255,0.9);
+color:#ff4fa0;
+padding:40px;
+border-radius:20px;
+box-shadow:0 15px 50px rgba(0,0,0,0.4);
+line-height:1.8;
+animation:zoomIn 0.8s ease forwards;
+}
+
+@keyframes zoomIn{
+from{transform:scale(0.8);opacity:0;}
+to{transform:scale(1);opacity:1;}
+}
+
+/* SPARKLE EFFECT */
+.sparkle{
+position:absolute;
+width:8px;
+height:8px;
+background:white;
+border-radius:50%;
+animation:spark 1s ease-out forwards;
+}
+
+@keyframes spark{
+0%{transform:scale(0);opacity:1;}
+100%{transform:scale(3);opacity:0;}
+}
+
+/* Floating Hearts */
+.heart{
+position:absolute;
+width:14px;
+height:14px;
+background:pink;
+transform:rotate(45deg);
+animation:float 6s linear infinite;
+}
+
+.heart::before,
+.heart::after{
+content:'';
+position:absolute;
+width:14px;
+height:14px;
+background:pink;
+border-radius:50%;
+}
+
+.heart::before{top:-7px;left:0;}
+.heart::after{left:-7px;top:0;}
+
+@keyframes float{
+0%{bottom:-10%;opacity:1;}
+100%{bottom:110%;opacity:0;transform:translateX(100px);}
+}
+
+@media(max-width:768px){
+.hero h1{font-size:40px;}
+.gifts{gap:20px;}
+.card{width:90%;}
+}
+
+</style>
+</head>
+<body>
+
+<div class="hero">
+<h1>Happy Birthday & Happy Valentine 💖</h1>
+<p>Untuk perempuan paling spesial di hidupku ✨</p>
+<button class="btn" onclick="showGift()">Gift For My Beautiful Girl 🎁</button>
+<a href="p.html"><button  class="btn" >COUNTDOWN</button> </a>
+</div>
+
+
+
+<div class="section" id="giftSection">
+<h1>Silahkan diterima hadiahnya bisa didwonload dulu milihnya besok yaaa 💕</h1>
+<div class="gifts">
+<div class="card" onclick="openLetter(event,this)">
+<img src="b376b4d397256e371179a59fa7212548.jpg">
+<h3>👗 Dress</h3>
+</div>
+
+<div class="card" onclick="openLetter(event,this)">
+<img src="84b508767ce4f84cd9a606c51dae53fa.jpg">
+<h3>🥿 Flatshoes</h3>
+</div>
+</div>
+</div>
+
+<div class="section" id="letterSection">
+<h1>HAPPY 18 SAYANG 💖</h1>
+<div class="letter">
+<p>
+sayang, aku mau ucpain selamat ulang tahun buat istriku yang paling cantikkkkk, selamat ulang tahun dan selamat bertumbuh jadi jauh lebih baik lagi sayang, di hari yang spesial ini aku berharap dan berdoa semogaa
+panjang umur berkah umurnya, selalu dilancarkan rezekinyaaa, selalu dikelilingi sama orang orang baikk dan yang paling penting selalu diberi kesehatan dan kemudahan dalam ditengah hal hal baik dan buruk kamu dan selalu diberi kelapangan dan kesabaran di semua hal yang memberatkanmu, dan ingett adaa akuu disiniiii sayanggggg,
+sayang kamu ituu perempuann yang sooooo perfect, kamu baikkkkk, cantikkkk, lucuuuu, sexyy diborong semua pokonya
+aku bersyukur dalam 18 tahun kamu aku bisa menemani kamu selama 4 tahun ini, seterusnya dan sampai kapanpun ayo sama sama bertumbuh bersama, mungkin nanti kedepannya akan lebih susah sayang, tapi aku yakin kita berdua bisa lewatin semuanya sama sama
+terimakasihh udah jadi perempuan paling baik buat aku.....sebanyak apapun ucapan terimakasih itu ngga akan cukup
+reminding your self of this world "u deserve better, kamuu layakk dicintaiii dannn dirayakann dalamm hall apapunn sayanggggggg".
+semangattt teruss yaaa sayanggg, semangat terus cantiknya akuuu, saat ini kamu ada di fase yang sulit dan kedepannya pasti lebih berat, tapi di depan ada banyak hal baik yang menunggu kamu sayanggg
+dannn akuuu yakinnnn kamuu bisaa mencapaii semuaa impian impian dan harapan harapan kamuu, dan aku disini juga akan membantuu kamuu mencapai seua ituuu
+kalo gagal kita coba lagi, gagal lagi kita coba lagi terus sampe berhasil.
+selalu jaga kesehatan yaa sayang, kurangin seblaknya, kalo nyeblak jangan lupa ajak akuuu
+kamuuuu keren banget sayang udah berjuangf sampai di titik ini, terimakasih yaa sayang kamu udah mau ngejalanin hari hari kamu bareng aku, walalupun aku banyak ngeselinnya suka bikin kamu marahhh, samaa akuu teruss yaa sayangggg, kalo ngga sama kamu aku ngga bisaa....
+kamuuuuu haruss happyy dii harii yang spesiall iniiii sayangggggggg, anything you want akuu usahakannnnn
+terimakasih banyuak sayang, aku pingin nangis rasanya, aku seneng banget aku bahagia bisa ngeliat dan nemenin kamu tumbuh sampai di titik ini
+akuuu sayangggg bangettt samaaa kamuuu devi aftin.....
+i love you so much, more than i love myself, selamatt ulang tahun sayang, selamat hari lahir princess
+
+✨
+</p>
+</div>
+</div>
+
+<script>
+
+function showGift(){
+document.getElementById("giftSection").style.display="block";
+window.scrollTo({top:800,behavior:'smooth'});
+}
+
+function openLetter(e,card){
+
+// Sparkle effect
+for(let i=0;i<8;i++){
+let spark=document.createElement("div");
+spark.classList.add("sparkle");
+spark.style.left=(e.pageX + Math.random()*20-10)+"px";
+spark.style.top=(e.pageY + Math.random()*20-10)+"px";
+document.body.appendChild(spark);
+setTimeout(()=>spark.remove(),1000);
+}
+
+setTimeout(()=>{
+document.getElementById("letterSection").style.display="block";
+window.scrollTo({top:1600,behavior:'smooth'});
+},500);
+}
+
+/* Floating hearts */
+function createHeart(){
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(Math.random()*3+3)+"s";
+document.body.appendChild(heart);
+setTimeout(()=>{heart.remove();},6000);
+}
+
+setInterval(createHeart,700);
+
+</script>
+
+</body>
+</html>
